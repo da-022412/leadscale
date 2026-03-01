@@ -8,6 +8,7 @@ import { getPayload } from 'payload'
 import React from 'react'
 import PageClient from './page.client'
 import { notFound } from 'next/navigation'
+import { isMissingDBTableError } from '@/utilities/isMissingDBTableError'
 
 export const revalidate = 600
 
@@ -25,13 +26,34 @@ export default async function Page({ params: paramsPromise }: Args) {
 
   if (!Number.isInteger(sanitizedPageNumber)) notFound()
 
-  const posts = await payload.find({
-    collection: 'posts',
-    depth: 1,
-    limit: 12,
-    page: sanitizedPageNumber,
-    overrideAccess: false,
-  })
+  const posts = await (async () => {
+    try {
+      return await payload.find({
+        collection: 'posts',
+        depth: 1,
+        limit: 12,
+        page: sanitizedPageNumber,
+        overrideAccess: false,
+      })
+    } catch (error) {
+      if (isMissingDBTableError(error)) {
+        return {
+          docs: [],
+          hasNextPage: false,
+          hasPrevPage: false,
+          limit: 12,
+          nextPage: null,
+          page: sanitizedPageNumber,
+          pagingCounter: 1,
+          prevPage: null,
+          totalDocs: 0,
+          totalPages: 1,
+        }
+      }
+
+      throw error
+    }
+  })()
 
   return (
     <div className="pt-24 pb-24">
@@ -70,19 +92,27 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
 }
 
 export async function generateStaticParams() {
-  const payload = await getPayload({ config: configPromise })
-  const { totalDocs } = await payload.count({
-    collection: 'posts',
-    overrideAccess: false,
-  })
+  try {
+    const payload = await getPayload({ config: configPromise })
+    const { totalDocs } = await payload.count({
+      collection: 'posts',
+      overrideAccess: false,
+    })
 
-  const totalPages = Math.ceil(totalDocs / 10)
+    const totalPages = Math.ceil(totalDocs / 10)
 
-  const pages: { pageNumber: string }[] = []
+    const pages: { pageNumber: string }[] = []
 
-  for (let i = 1; i <= totalPages; i++) {
-    pages.push({ pageNumber: String(i) })
+    for (let i = 1; i <= totalPages; i++) {
+      pages.push({ pageNumber: String(i) })
+    }
+
+    return pages
+  } catch (error) {
+    if (isMissingDBTableError(error)) {
+      return []
+    }
+
+    throw error
   }
-
-  return pages
 }

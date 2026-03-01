@@ -7,13 +7,19 @@ import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { HomepageHero } from '@/heros/HomepageHero'
 
 const blockComponents = {
   archive: ArchiveBlock,
   content: ContentBlock,
   cta: CallToActionBlock,
   formBlock: FormBlock,
+  'homepage-hero': HomepageHero,
   mediaBlock: MediaBlock,
+}
+
+const blockSpacingClasses: Record<string, string> = {
+  'homepage-hero': 'my-0',
 }
 
 export const RenderBlocks: React.FC<{
@@ -31,10 +37,11 @@ export const RenderBlocks: React.FC<{
 
           if (blockType && blockType in blockComponents) {
             const Block = blockComponents[blockType]
+            const wrapperClassName = blockSpacingClasses[blockType] || 'my-16'
 
             if (Block) {
               return (
-                <div className="my-16" key={index}>
+                <div className={wrapperClassName} key={index}>
                   {/* @ts-expect-error there may be some mismatch between the expected types here */}
                   <Block {...block} disableInnerContainer />
                 </div>

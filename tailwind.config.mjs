@@ -2,6 +2,10 @@
 const config = {
   theme: {
     extend: {
+      fontFamily: {
+        mono: ['"Test Founders Grotesk Mono"', 'var(--font-geist-mono)', 'ui-monospace', 'monospace'],
+        sans: ['Calibre', 'var(--font-geist-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
       typography: () => ({
         DEFAULT: {
           css: [

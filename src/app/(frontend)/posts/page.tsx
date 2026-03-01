@@ -7,6 +7,7 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import React from 'react'
 import PageClient from './page.client'
+import { isMissingDBTableError } from '@/utilities/isMissingDBTableError'
 
 export const dynamic = 'force-static'
 export const revalidate = 600
@@ -14,18 +15,39 @@ export const revalidate = 600
 export default async function Page() {
   const payload = await getPayload({ config: configPromise })
 
-  const posts = await payload.find({
-    collection: 'posts',
-    depth: 1,
-    limit: 12,
-    overrideAccess: false,
-    select: {
-      title: true,
-      slug: true,
-      categories: true,
-      meta: true,
-    },
-  })
+  const posts = await (async () => {
+    try {
+      return await payload.find({
+        collection: 'posts',
+        depth: 1,
+        limit: 12,
+        overrideAccess: false,
+        select: {
+          title: true,
+          slug: true,
+          categories: true,
+          meta: true,
+        },
+      })
+    } catch (error) {
+      if (isMissingDBTableError(error)) {
+        return {
+          docs: [],
+          hasNextPage: false,
+          hasPrevPage: false,
+          limit: 12,
+          nextPage: null,
+          page: 1,
+          pagingCounter: 1,
+          prevPage: null,
+          totalDocs: 0,
+          totalPages: 1,
+        }
+      }
+
+      throw error
+    }
+  })()
 
   return (
     <div className="pt-24 pb-24">

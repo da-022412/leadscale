@@ -1,0 +1,19 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14141A" />
+      <stop offset="0.55" stop-color="#2D2D36" />
+      <stop offset="1" stop-color="#15151B" />
+    </linearGradient>
+    <radialGradient id="spotlight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 460) rotate(90) scale(500 900)">
+      <stop stop-color="#4C4C59" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#0E0E12" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bgGradient)" />
+  <rect width="1920" height="1080" fill="url(#spotlight)" />
+  <g opacity="0.22">
+    <circle cx="320" cy="860" r="260" fill="#9A9AAC" />
+    <circle cx="1570" cy="220" r="240" fill="#9A9AAC" />
+  </g>
+</svg>

@@ -180,6 +180,31 @@ Although Next.js includes a robust set of caching strategies out of the box, Pay
 
 To spin up this example locally, follow the [Quick Start](#quick-start). Then [Seed](#seed) the database with a few pages, posts, and projects.
 
+### Storybook
+
+This project includes Storybook for isolated UI component development.
+
+Run Storybook locally:
+
+```bash
+pnpm storybook
+# or
+npm run storybook
+```
+
+Build a static Storybook bundle:
+
+```bash
+pnpm storybook:build
+# or
+npm run storybook:build
+```
+
+Where to place components and stories:
+
+- Components: `src/components/**`
+- Stories: `src/components/**/*.stories.tsx` (for example: `src/components/ui/button.stories.tsx`)
+
 ### Working with Postgres
 
 Postgres and other SQL-based databases follow a strict schema for managing your data. In comparison to our MongoDB adapter, this means that there's a few extra steps to working with Postgres.

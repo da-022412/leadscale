@@ -1,18 +1,27 @@
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { unstable_cache } from 'next/cache'
+import { isMissingDBTableError } from './isMissingDBTableError'
 
 export async function getRedirects(depth = 1) {
   const payload = await getPayload({ config: configPromise })
 
-  const { docs: redirects } = await payload.find({
-    collection: 'redirects',
-    depth,
-    limit: 0,
-    pagination: false,
-  })
+  try {
+    const { docs: redirects } = await payload.find({
+      collection: 'redirects',
+      depth,
+      limit: 0,
+      pagination: false,
+    })
 
-  return redirects
+    return redirects
+  } catch (error) {
+    if (isMissingDBTableError(error)) {
+      return []
+    }
+
+    throw error
+  }
 }
 
 /**
