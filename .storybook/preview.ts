@@ -7,8 +7,11 @@ const preview: Preview = {
     (Story) => {
       if (typeof document !== 'undefined') {
         document.documentElement.setAttribute('data-theme', 'light')
-        document.documentElement.style.setProperty('--font-geist-sans', 'ui-sans-serif')
-        document.documentElement.style.setProperty('--font-geist-mono', 'ui-monospace')
+        document.documentElement.style.setProperty('--font-geist-sans', 'Calibre')
+        document.documentElement.style.setProperty(
+          '--font-geist-mono',
+          '"Test Founders Grotesk Mono"',
+        )
       }
 
       return Story()

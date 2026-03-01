@@ -29,7 +29,7 @@ const baseArgs: HomepageHeroProps = {
     1920,
     1080,
   ),
-  body: 'We build complete lead systems that deliver exclusive, ready-to-sign tort and injury leads-so you can scale fast without wasting money on broken funnels or overpriced agencies.',
+  body: 'We build complete lead systems that deliver exclusive, ready-to-sign tort and injury leads—so you can scale fast without wasting money on broken funnels or overpriced agencies.',
   ctaHref: '/contact',
   ctaLabel: 'Book my Free Strategy Call',
   eyebrow: 'LAW FIRMS',
@@ -62,15 +62,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
-
-export const Mobile: Story = {
-  parameters: {
-    layout: 'fullscreen',
-    viewport: {
-      defaultViewport: 'mobile1',
-    },
-  },
-}
 
 export const LongHeadline: Story = {
   args: {
