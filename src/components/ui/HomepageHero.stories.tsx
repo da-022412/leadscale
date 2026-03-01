@@ -42,7 +42,7 @@ const baseArgs: HomepageHeroProps = {
 }
 
 const meta = {
-  title: 'Components/UI/HomepageHero',
+  title: 'Components/HomepageHero',
   component: HomepageHero,
   tags: ['autodocs'],
   parameters: {
