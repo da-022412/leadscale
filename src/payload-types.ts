@@ -161,7 +161,7 @@ export interface Page {
   hero: {
     type: 'none' | 'homepageHero';
   };
-  layout: (HomepageHeroBlock | FormBlock)[];
+  layout: (HomepageHeroBlock | CardsBlock | FormBlock)[];
   meta?: {
     title?: string | null;
     /**
@@ -318,6 +318,38 @@ export interface FolderInterface {
   folderType?: 'media'[] | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CardsBlock".
+ */
+export interface CardsBlock {
+  headline: string;
+  subtext?: string | null;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
+  cards: {
+    title: string;
+    body: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cards';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -906,6 +938,7 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         'homepage-hero'?: T | HomepageHeroBlockSelect<T>;
+        cards?: T | CardsBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
       };
   meta?:
@@ -938,6 +971,25 @@ export interface HomepageHeroBlockSelect<T extends boolean = true> {
     | {
         image?: T;
         alt?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CardsBlock_select".
+ */
+export interface CardsBlockSelect<T extends boolean = true> {
+  headline?: T;
+  subtext?: T;
+  ctaLabel?: T;
+  ctaHref?: T;
+  cards?:
+    | T
+    | {
+        title?: T;
+        body?: T;
         id?: T;
       };
   id?: T;
