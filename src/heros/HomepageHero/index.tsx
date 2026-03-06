@@ -5,6 +5,7 @@ import React from 'react'
 import { Media } from '@/components/Media'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/utilities/ui'
+import { LogoCarousel } from './LogoCarousel.client'
 
 type MediaValue = MediaType | number | string | null | undefined
 
@@ -27,20 +28,21 @@ export type HomepageHeroProps = {
 
 type NormalizedLogo = {
   alt?: string | null
+  displayWidth: number
   id: string
   image: MediaType
 }
 
 const DEFAULT_CONTENT = {
-  body: 'We build complete lead systems that deliver exclusive, ready-to-sign tort and injury leads-so you can scale fast without wasting money on broken funnels or overpriced agencies.',
+  body: 'We build complete lead systems that deliver exclusive, ready-to-sign tort and injury leads—so you can scale fast without wasting money on broken funnels or overpriced agencies.',
   ctaHref: '/contact',
   ctaLabel: 'Book my Free Strategy Call',
   eyebrow: 'LAW FIRMS',
   headline: 'Do You Want More Signed Clients?',
 }
 
-const EDGE_FADE_GRADIENT =
-  'bg-[linear-gradient(90deg,#000_0%,transparent_25%,transparent_75.5%,#000_100%)]'
+const IMAGE_FADE_GRADIENT =
+  'bg-[linear-gradient(to_bottom,#000_0%,transparent_25%,transparent_75.5%,#000_100%)]'
 
 const isMediaDoc = (value: MediaValue): value is MediaType => {
   return typeof value === 'object' && value !== null && 'id' in value
@@ -52,55 +54,19 @@ const normalizeLogos = (logos: HomepageHeroProps['logos']): NormalizedLogo[] => 
   return logos.reduce<NormalizedLogo[]>((acc, logo, index) => {
     if (!logo || !isMediaDoc(logo.image)) return acc
 
+    const imageHeight = logo.image.height || 40
+    const imageWidth = logo.image.width || 160
+    const displayWidth = Math.max(Math.round((imageWidth / imageHeight) * 40), 40)
+
     acc.push({
       alt: logo.alt ?? logo.image.alt,
+      displayWidth,
       id: logo.id ?? `${logo.image.id}-${index}`,
       image: logo.image,
     })
 
     return acc
   }, [])
-}
-
-const HeroLogos: React.FC<{
-  gapClassName: string
-  logos: NormalizedLogo[]
-  maxVisible: number
-  mode: 'desktop' | 'mobile'
-}> = ({ gapClassName, logos, maxVisible, mode }) => {
-  const visibleLogos = logos.slice(0, maxVisible)
-
-  if (visibleLogos.length === 0) return null
-
-  return (
-    <div className="relative h-10 w-full overflow-hidden">
-      <div
-        className={cn('flex h-10 items-center', gapClassName, {
-          'justify-center': mode === 'desktop',
-          'w-max px-2': mode === 'mobile',
-        })}
-      >
-        {visibleLogos.map((logo, index) => (
-          <div
-            className={cn('relative h-10 shrink-0', {
-              'w-[148px]': mode === 'desktop',
-              'w-20': mode === 'mobile',
-            })}
-            key={logo.id}
-          >
-            <Media
-              alt={logo.alt ?? `Client logo ${index + 1}`}
-              fill
-              loading={mode === 'mobile' ? 'lazy' : 'eager'}
-              resource={logo.image}
-              imgClassName="object-contain"
-            />
-          </div>
-        ))}
-      </div>
-      <div className={cn('pointer-events-none absolute inset-0', EDGE_FADE_GRADIENT)} />
-    </div>
-  )
 }
 
 export const HomepageHero: React.FC<HomepageHeroProps> = ({
@@ -123,49 +89,42 @@ export const HomepageHero: React.FC<HomepageHeroProps> = ({
   const ctaHrefValue = ctaHref?.trim() || DEFAULT_CONTENT.ctaHref
 
   return (
-    <section className={cn('relative w-full min-h-svh overflow-hidden bg-black text-white', className)}>
-      <div className="hidden lg:block">
-        <div className="relative mx-auto h-[900px] w-full max-w-[1200px]">
-          <div className="absolute inset-x-0 top-[17px] h-[832px] overflow-hidden">
-            {backgroundImageDoc && (
-              <Media fill priority resource={backgroundImageDoc} imgClassName="object-cover object-center" />
-            )}
-            <div className={cn('pointer-events-none absolute inset-0', EDGE_FADE_GRADIENT)} />
-          </div>
+    <section className={cn('relative w-full overflow-hidden bg-black font-sans text-white', className)}>
+      <div className="relative hidden min-h-svh flex-col lg:flex">
+        <div className="absolute inset-x-0 top-[17px] h-[calc(100%-40px)] overflow-hidden">
+          {backgroundImageDoc && (
+            <Media fill priority resource={backgroundImageDoc} imgClassName="object-cover object-center" />
+          )}
+          <div className={cn('pointer-events-none absolute inset-0', IMAGE_FADE_GRADIENT)} />
+        </div>
 
-          <div className="absolute top-1/2 left-1/2 z-10 w-full max-w-[800px] -translate-x-1/2 -translate-y-1/2 px-6 text-center">
-            <div className="mx-auto flex max-w-[800px] flex-col items-center gap-6">
-              <p className="font-mono text-base leading-normal uppercase tracking-[0.22em]">
-                {eyebrowText}
-              </p>
-              <h1 className="font-sans text-[100px] leading-[100px] font-bold">{headlineText}</h1>
-              <p className="max-w-[500px] text-base leading-6">{bodyText}</p>
-              <Button
-                asChild
-                className="h-auto rounded-none bg-[#e54b42] px-10 py-6 text-base font-semibold uppercase tracking-[0.03em] text-white hover:bg-[#d9433a]"
-                size="clear"
-                variant="default"
-              >
-                <Link href={ctaHrefValue}>{ctaLabelText}</Link>
-              </Button>
-            </div>
+        <div className="relative z-10 flex flex-1 items-center justify-center p-[24px]">
+          <div className="mx-auto flex w-full max-w-[800px] flex-col items-center gap-6 text-center">
+            <p className="font-mono text-base leading-normal uppercase tracking-[0.22em]">
+              {eyebrowText}
+            </p>
+            <h1 className="font-sans text-[100px] leading-[100px] font-bold">{headlineText}</h1>
+            <p className="max-w-[500px] text-base leading-6">{bodyText}</p>
+            <Button
+              asChild
+              className="h-auto rounded-none bg-[#e54b42] px-10 py-6 text-base font-semibold uppercase tracking-[0.03em] text-white hover:bg-[#d9433a]"
+              size="clear"
+              variant="default"
+            >
+              <Link href={ctaHrefValue}>{ctaLabelText}</Link>
+            </Button>
           </div>
+        </div>
 
-          <div className="absolute inset-x-0 top-[849px] z-10 flex justify-center">
-            <div className="w-full max-w-[1040px] px-8">
-              <HeroLogos
-                gapClassName="gap-[40px]"
-                logos={normalizedLogos}
-                maxVisible={5}
-                mode="desktop"
-              />
-            </div>
+        <div className="relative z-10 flex w-full justify-center pb-[11px]">
+          <div className="w-full max-w-[1040px] px-8">
+            <LogoCarousel logos={normalizedLogos} maxVisible={5} mode="desktop" />
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-5 px-6 pt-5 pb-8 lg:hidden">
-        <div className="flex flex-col gap-[10px]">
+      <div className="flex flex-col gap-5 px-6 pt-5 lg:hidden">
+        <div className="flex flex-col gap-[10px] text-center">
           <p className="font-mono text-[14px] leading-normal uppercase tracking-[0.2em]">
             {eyebrowText}
           </p>
@@ -182,7 +141,7 @@ export const HomepageHero: React.FC<HomepageHeroProps> = ({
           <Link href={ctaHrefValue}>{ctaLabelText}</Link>
         </Button>
 
-        <HeroLogos gapClassName="gap-9" logos={normalizedLogos} maxVisible={3} mode="mobile" />
+        <LogoCarousel logos={normalizedLogos} maxVisible={3} mode="mobile" />
       </div>
     </section>
   )
