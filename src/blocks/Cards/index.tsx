@@ -49,18 +49,18 @@ export const Cards: React.FC<CardsProps> = ({
 
   return (
     <section className={cn('w-full bg-black px-6 py-10 text-white', className)}>
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-7 lg:gap-10">
-        <div className="flex w-full max-w-[500px] flex-col gap-3 text-center lg:gap-5">
+      <div className="flex w-full flex-col items-center gap-7 lg:gap-10">
+        <div className="flex w-full flex-col gap-3 text-center lg:gap-5">
           <h2 className="font-sans text-[28px] leading-[36px] font-bold lg:text-[42px] lg:leading-[48px]">
             {headlineText}
           </h2>
-          {subtextText && <p className="text-base leading-6">{subtextText}</p>}
+          {subtextText && <p className="mx-auto max-w-[500px] text-base leading-6">{subtextText}</p>}
         </div>
 
         <div className="grid w-full grid-cols-1 gap-7 lg:grid-cols-[repeat(3,minmax(0,1fr))] lg:items-stretch lg:gap-x-10 lg:gap-y-7">
           {normalizedCards.map((card) => (
             <article
-              className="flex h-auto flex-col gap-5 bg-[var(--secondary)] p-5 lg:h-[348px]"
+              className="flex h-auto flex-col gap-5 bg-[#323337] p-5 lg:h-[348px]"
               key={card.id}
             >
               <h3 className="font-sans text-[20px] leading-[24px] font-semibold lg:text-[32px] lg:leading-[36px]">
@@ -82,7 +82,7 @@ export const Cards: React.FC<CardsProps> = ({
         {hasCTA && (
           <Button
             asChild
-            className="h-[58px] w-full rounded-none bg-[var(--primary)] p-6 text-base font-semibold uppercase tracking-[0.03em] text-white hover:bg-[var(--primary)]/90 lg:h-auto lg:w-auto lg:px-10 lg:py-6"
+            className="h-[58px] w-full rounded-none bg-[#e54b42] p-6 text-base font-semibold uppercase tracking-[0.03em] text-white hover:bg-[#d9433a] lg:h-auto lg:w-auto lg:px-10 lg:py-6"
             size="clear"
             variant="default"
           >
