@@ -59,10 +59,7 @@ export const Cards: React.FC<CardsProps> = ({
 
         <div className="grid w-full grid-cols-1 gap-7 lg:grid-cols-[repeat(3,minmax(0,1fr))] lg:items-stretch lg:gap-x-10 lg:gap-y-7">
           {normalizedCards.map((card) => (
-            <article
-              className="flex h-auto flex-col gap-5 bg-[#323337] p-5 lg:h-[348px]"
-              key={card.id}
-            >
+            <article className="flex flex-col gap-5 bg-[#323337] p-5" key={card.id}>
               <h3 className="font-sans text-[20px] leading-[24px] font-semibold lg:text-[32px] lg:leading-[36px]">
                 {card.title}
               </h3>
