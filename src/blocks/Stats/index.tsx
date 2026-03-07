@@ -95,11 +95,27 @@ export const Stats: React.FC<StatsProps> = ({ backgroundImage, className, headli
   if (normalizedStats.length === 0) return null
 
   const desktopGridColumns = getDesktopGridColumns(normalizedStats.length)
-  const desktopRowCount = Math.ceil(
-    normalizedStats.length / getDesktopGridColumnCount(normalizedStats.length),
+
+  const panelContent = (
+    <>
+      <h2 className="max-w-[300px] font-sans text-[32px] leading-[36px] font-bold">{headlineText}</h2>
+
+      {subtextText && <p className="max-w-[350px] text-base leading-6">{subtextText}</p>}
+
+      <div className={cn('grid w-full gap-5', desktopGridColumns)}>
+        {normalizedStats.map((item) => (
+          <div className="flex flex-col items-center gap-2 text-center" key={item.id}>
+            <p className="w-full font-sans text-[32px] leading-[40px] font-bold text-[#e54b42]">
+              {item.value}
+            </p>
+            <p className="w-full font-mono text-[12px] leading-4 uppercase tracking-[0.16em]">
+              {item.label}
+            </p>
+          </div>
+        ))}
+      </div>
+    </>
   )
-  const panelMinHeight = 300 + Math.max(0, desktopRowCount - 1) * 100
-  const wrapperMinHeight = panelMinHeight + 100
 
   return (
     <section className={cn('w-full bg-[#323337] px-6 py-[60px] text-white lg:py-0', className)}>
@@ -124,15 +140,22 @@ export const Stats: React.FC<StatsProps> = ({ backgroundImage, className, headli
           </div>
         </div>
 
-        <div
-          className="relative hidden lg:block lg:min-h-[var(--stats-wrapper-min-height)]"
-          style={
-            {
-              '--stats-panel-min-height': `${panelMinHeight}px`,
-              '--stats-wrapper-min-height': `${wrapperMinHeight}px`,
-            } as React.CSSProperties
-          }
-        >
+        <div className="relative hidden lg:block">
+          <div
+            aria-hidden
+            className={cn('invisible pointer-events-none', hasBackgroundImage ? 'ml-[41.40625%] w-[51.909722%]' : 'w-full')}
+          >
+            <div
+              className={cn(
+                'flex flex-col items-center justify-center gap-5 px-5 py-10 text-center',
+                hasBackgroundImage ? 'min-h-[300px]' : 'min-h-[400px]',
+              )}
+            >
+              {panelContent}
+            </div>
+            {hasBackgroundImage && <div className="h-[100px]" />}
+          </div>
+
           {hasBackgroundImage && (
             <div className="absolute inset-x-0 top-1 h-[384px] overflow-hidden">
               <Media
@@ -154,28 +177,13 @@ export const Stats: React.FC<StatsProps> = ({ backgroundImage, className, headli
 
           <div
             className={cn(
-              'absolute flex min-h-[var(--stats-panel-min-height)] flex-col items-center justify-center gap-5 bg-[#323337] px-5 py-10 text-center',
+              'absolute flex flex-col items-center justify-center gap-5 bg-[#323337] px-5 py-10 text-center',
               hasBackgroundImage
                 ? 'left-[41.40625%] top-0 bottom-[100px] w-[51.909722%]'
                 : 'inset-x-0 top-0 bottom-0',
             )}
           >
-            <h2 className="max-w-[300px] font-sans text-[32px] leading-[36px] font-bold">{headlineText}</h2>
-
-            {subtextText && <p className="max-w-[350px] text-base leading-6">{subtextText}</p>}
-
-            <div className={cn('grid w-full gap-5', desktopGridColumns)}>
-              {normalizedStats.map((item) => (
-                <div className="flex flex-col items-center gap-2 text-center" key={item.id}>
-                  <p className="w-full font-sans text-[32px] leading-[40px] font-bold text-[#e54b42]">
-                    {item.value}
-                  </p>
-                  <p className="w-full font-mono text-[12px] leading-4 uppercase tracking-[0.16em]">
-                    {item.label}
-                  </p>
-                </div>
-              ))}
-            </div>
+            {panelContent}
           </div>
         </div>
       </div>
