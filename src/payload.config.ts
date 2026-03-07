@@ -18,6 +18,17 @@ import { getServerSideURL } from './utilities/getURL'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const resolveDatabaseURL = (databaseURL: string): string => {
+  // Normalize relative SQLite paths so every process points to the same file.
+  if (databaseURL.startsWith('file:./')) {
+    return `file:${path.resolve(dirname, '..', databaseURL.slice('file:./'.length))}`
+  }
+
+  return databaseURL
+}
+
+const databaseURL = resolveDatabaseURL(process.env.DATABASE_URL || '')
+
 export default buildConfig({
   admin: {
     importMap: {
@@ -52,7 +63,7 @@ export default buildConfig({
   db: sqliteAdapter({
     busyTimeout: 10000,
     client: {
-      url: process.env.DATABASE_URL || '',
+      url: databaseURL,
     },
     wal: true,
   }),
