@@ -106,14 +106,6 @@ export const NoCTA: Story = {
   },
 }
 
-export const Mobile: Story = {
-  parameters: {
-    viewport: {
-      defaultViewport: 'mobile2',
-    },
-  },
-}
-
 export const SixCards: Story = {
   args: {
     cards: [
