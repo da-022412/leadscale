@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
+import { Cards } from '../../blocks/Cards/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { HomepageHero } from '../../blocks/HomepageHero/config'
 import { Stats } from '../../blocks/Stats/config'
@@ -70,7 +71,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [HomepageHero, Stats, FormBlock],
+              blocks: [HomepageHero, Cards, Stats, FormBlock],
               required: true,
               admin: {
                 initCollapsed: true,
