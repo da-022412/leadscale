@@ -50,9 +50,11 @@ export default buildConfig({
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,
   db: sqliteAdapter({
+    busyTimeout: 10000,
     client: {
       url: process.env.DATABASE_URL || '',
     },
+    wal: true,
   }),
   collections: [Pages, Posts, Media, Categories, Users],
   cors: [getServerSideURL()].filter(Boolean),
