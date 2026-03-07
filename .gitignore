@@ -6,8 +6,11 @@ node_modules
 .next
 .vercel
 *.db
+*.db-shm
+*.db-wal
 *.sqlite
 *.sqlite3
+*.tsbuildinfo
 
 # Payload default media upload directory
 public/media/
