@@ -2,15 +2,18 @@ import React, { Fragment } from 'react'
 
 import type { Page } from '@/payload-types'
 
+import { Cards } from '@/blocks/Cards'
 import { FormBlock } from '@/blocks/Form/Component'
 import { HomepageHero } from '@/heros/HomepageHero'
 
 const blockComponents = {
+  cards: Cards,
   formBlock: FormBlock,
   'homepage-hero': HomepageHero,
 }
 
 const blockSpacingClasses: Record<string, string> = {
+  cards: 'my-0',
   'homepage-hero': 'my-0',
 }
 
