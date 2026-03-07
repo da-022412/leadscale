@@ -68,10 +68,19 @@ const normalizeStats = (stats: StatsProps['stats']): Array<{ id: string; label: 
   }, [])
 }
 
+const getDesktopGridColumnCount = (count: number): number => {
+  if (count <= 1) return 1
+  if (count === 2) return 2
+  if (count === 3) return 3
+  if (count === 4) return 4
+  return 3
+}
+
 const getDesktopGridColumns = (count: number): string => {
-  if (count <= 1) return 'lg:grid-cols-1'
-  if (count === 2) return 'lg:grid-cols-2'
-  if (count === 3) return 'lg:grid-cols-3'
+  const columnCount = getDesktopGridColumnCount(count)
+  if (columnCount === 1) return 'lg:grid-cols-1'
+  if (columnCount === 2) return 'lg:grid-cols-2'
+  if (columnCount === 3) return 'lg:grid-cols-3'
   return 'lg:grid-cols-4'
 }
 
@@ -86,6 +95,11 @@ export const Stats: React.FC<StatsProps> = ({ backgroundImage, className, headli
   if (normalizedStats.length === 0) return null
 
   const desktopGridColumns = getDesktopGridColumns(normalizedStats.length)
+  const desktopRowCount = Math.ceil(
+    normalizedStats.length / getDesktopGridColumnCount(normalizedStats.length),
+  )
+  const panelMinHeight = 300 + Math.max(0, desktopRowCount - 1) * 100
+  const wrapperMinHeight = panelMinHeight + 100
 
   return (
     <section className={cn('w-full bg-[#323337] px-6 py-[60px] text-white lg:py-0', className)}>
@@ -110,7 +124,15 @@ export const Stats: React.FC<StatsProps> = ({ backgroundImage, className, headli
           </div>
         </div>
 
-        <div className="relative hidden h-[400px] lg:block">
+        <div
+          className="relative hidden lg:block lg:min-h-[var(--stats-wrapper-min-height)]"
+          style={
+            {
+              '--stats-panel-min-height': `${panelMinHeight}px`,
+              '--stats-wrapper-min-height': `${wrapperMinHeight}px`,
+            } as React.CSSProperties
+          }
+        >
           {hasBackgroundImage && (
             <div className="absolute inset-x-0 top-1 h-[384px] overflow-hidden">
               <Media
@@ -130,7 +152,14 @@ export const Stats: React.FC<StatsProps> = ({ backgroundImage, className, headli
             </>
           )}
 
-          <div className="absolute left-[41.40625%] top-0 flex h-[400px] w-[51.909722%] flex-col items-center gap-5 bg-[#323337] px-5 py-10 text-center">
+          <div
+            className={cn(
+              'absolute flex min-h-[var(--stats-panel-min-height)] flex-col items-center justify-center gap-5 bg-[#323337] px-5 py-10 text-center',
+              hasBackgroundImage
+                ? 'left-[41.40625%] top-0 bottom-[100px] w-[51.909722%]'
+                : 'inset-x-0 top-0 bottom-0',
+            )}
+          >
             <h2 className="max-w-[300px] font-sans text-[32px] leading-[36px] font-bold">{headlineText}</h2>
 
             {subtextText && <p className="max-w-[350px] text-base leading-6">{subtextText}</p>}
