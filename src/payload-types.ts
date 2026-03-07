@@ -161,7 +161,7 @@ export interface Page {
   hero: {
     type: 'none' | 'homepageHero';
   };
-  layout: (HomepageHeroBlock | CardsBlock | FormBlock)[];
+  layout: (HomepageHeroBlock | CardsBlock | StatsBlock | FormBlock)[];
   meta?: {
     title?: string | null;
     /**
@@ -350,6 +350,23 @@ export interface CardsBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'cards';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBlock".
+ */
+export interface StatsBlock {
+  headline: string;
+  subtext?: string | null;
+  backgroundImage?: (number | null) | Media;
+  stats: {
+    value: string;
+    label: string;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'stats';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -939,6 +956,7 @@ export interface PagesSelect<T extends boolean = true> {
     | {
         'homepage-hero'?: T | HomepageHeroBlockSelect<T>;
         cards?: T | CardsBlockSelect<T>;
+        stats?: T | StatsBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
       };
   meta?:
@@ -990,6 +1008,24 @@ export interface CardsBlockSelect<T extends boolean = true> {
     | {
         title?: T;
         body?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBlock_select".
+ */
+export interface StatsBlockSelect<T extends boolean = true> {
+  headline?: T;
+  subtext?: T;
+  backgroundImage?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
         id?: T;
       };
   id?: T;

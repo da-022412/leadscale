@@ -5,6 +5,7 @@ import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { Cards } from '../../blocks/Cards/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { HomepageHero } from '../../blocks/HomepageHero/config'
+import { Stats } from '../../blocks/Stats/config'
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
@@ -70,7 +71,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [HomepageHero, Cards, FormBlock],
+              blocks: [HomepageHero, Cards, Stats, FormBlock],
               required: true,
               admin: {
                 initCollapsed: true,

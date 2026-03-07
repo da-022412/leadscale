@@ -4,16 +4,19 @@ import type { Page } from '@/payload-types'
 
 import { Cards } from '@/blocks/Cards'
 import { FormBlock } from '@/blocks/Form/Component'
+import { Stats } from '@/blocks/Stats'
 import { HomepageHero } from '@/heros/HomepageHero'
 
 const blockComponents = {
   cards: Cards,
   formBlock: FormBlock,
+  stats: Stats,
   'homepage-hero': HomepageHero,
 }
 
 const blockSpacingClasses: Record<string, string> = {
   cards: 'my-0',
+  stats: 'my-0',
   'homepage-hero': 'my-0',
 }
 
